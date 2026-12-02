@@ -3,7 +3,9 @@ const cors = require('cors');
 const app = express();
 
 app.use(express.json());
-app.use(cors());
+app.use(cors({
+    origin: 'https://pedrosantanavieira.github.io'
+}));
 
 app.post('/comentarios', (req, res) => {
     const comentario = req.body.comentario;
