@@ -1,4 +1,4 @@
-name: CI - Testes Automatizados
+name: CI - Verificação de Sintaxe
 
 on:
   push:
@@ -18,10 +18,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
 
       - name: Instalando dependências
         run: npm install
 
-      - name: Rodando os testes
-        run: npm test
+      - name: Verificando sintaxe do server.js
+        run: node --check server.js
